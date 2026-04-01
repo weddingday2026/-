@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Приглашение на свадьбу Павла и Александры</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Yandex Maps API -->
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=ваш_ключ_api&lang=ru_RU" type="text/javascript"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #fffaf7;
+            color: #5a4a42;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --peach: #ffd8c9;
+            --blush: #f8c9c9;
+            --warm-beige: #f5e6d3;
+            --dusty-rose: #e8b4b4;
+            --soft-apricot: #ffccb3;
+            --warm-gray: #8c7c6d;
+            --soft-brown: #a99282;
+            --light-cream: #fff9f3;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--peach) 0%, var(--soft-apricot) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+            animation: gradientShift 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes gradientShift {
+            0% { background: linear-gradient(135deg, var(--peach) 0%, var(--soft-apricot) 100%); }
+            100% { background: linear-gradient(135deg, var(--soft-apricot) 0%, var(--peach) 100%); }
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.3;
+            animation: float 60s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) translateX(0px); }
+            100% { transform: translateY(-20px) translateX(20px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 60px 50px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(232, 180, 180, 0.15);
+            max-width: 800px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            animation: fadeInUp 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) 0.3s both;
+            transition: transform 0.5s ease;
+        }
+        .hero-content:hover { transform: translateY(-10px); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+        .names {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 600;
+            color: var(--warm-gray);
+            margin-bottom: 15px;
+        }
+        .heart-icon { color: var(--dusty-rose); font-size: 3.5rem; animation: heartBeat 1.5s infinite; display: inline-block; margin-left: 15px; }
+        @keyframes heartBeat { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+        .date { font-size: 2rem; color: var(--dusty-rose); margin-bottom: 30px; }
+        .invitation-text { font-size: 1.5rem; color: var(--soft-brown); margin-bottom: 40px; font-style: italic; }
+
+        /* Content sections */
+        .content-section, .countdown-section, .info-section, .form-section, .map-section, .contacts-section, footer {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+        .content-section.visible, .countdown-section.visible, .info-section.visible, .form-section.visible, .map-section.visible, .contacts-section.visible, footer.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            color: var(--warm-gray);
+            position: relative;
+        }
+        .section-title::after {
+            content: '❤';
+            display: block;
+            color: var(--dusty-rose);
+            font-size: 2rem;
+            margin-top: 15px;
+            opacity: 0.7;
+        }
+        .events-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+        .event-card {
+            background-color: var(--light-cream);
+            border-radius: 20px;
+            padding: 40px 35px;
+            box-shadow: 0 15px 35px rgba(140, 124, 109, 0.08);
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(232, 180, 180, 0.2);
+        }
+        .event-card:hover { transform: translateY(-15px) scale(1.02); box-shadow: 0 25px 50px rgba(140, 124, 109, 0.15); }
+        .event-icon { font-size: 2.8rem; color: var(--dusty-rose); margin-bottom: 25px; }
+        .event-title { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 20px; color: var(--warm-gray); }
+        .event-time { font-size: 1.8rem; color: var(--dusty-rose); margin: 20px 0; font-weight: 500; }
+        .event-location { font-size: 1.3rem; color: var(--soft-brown); margin-top: 15px; font-style: italic; }
+
+        /* Countdown */
+        .countdown-section { background-color: var(--warm-beige); padding: 80px 0; border-radius: 30px; margin: 60px 0; }
+        .countdown-container { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+        .countdown-item {
+            background-color: white; padding: 30px 25px; border-radius: 20px; min-width: 140px; text-align: center;
+            box-shadow: 0 10px 25px rgba(140, 124, 109, 0.1); transition: all 0.3s;
+        }
+        .countdown-item:hover { transform: translateY(-10px); border-color: var(--dusty-rose); }
+        .countdown-number { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--dusty-rose); font-weight: 600; }
+        .countdown-label { font-size: 1.1rem; color: var(--soft-brown); margin-top: 10px; text-transform: uppercase; }
+
+        /* Map */
+        .map-container {
+            height: 500px;
+            width: 100%;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(140, 124, 109, 0.1);
+            border: 1px solid rgba(232, 180, 180, 0.2);
+            transition: all 0.5s ease;
+        }
+        .map-container:hover { transform: translateY(-10px); box-shadow: 0 30px 60px rgba(140, 124, 109, 0.15); }
+        .route-btn {
+            display: inline-block;
+            margin-top: 25px;
+            background: linear-gradient(135deg, var(--peach), var(--dusty-rose));
+            padding: 12px 30px;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        .route-btn:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(232,180,180,0.3); }
+
+        /* Form */
+        .form-section { background-color: var(--light-cream); border-radius: 30px; margin: 60px 0; padding: 80px 0; }
+        .form-box { background-color: white; padding: 50px; border-radius: 25px; max-width: 800px; margin: 0 auto; box-shadow: 0 20px 40px rgba(140, 124, 109, 0.08); }
+        .form-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--warm-gray); text-align: center; margin-bottom: 30px; }
+        .confirmation-text { text-align: center; background: var(--warm-beige); padding: 25px; border-radius: 15px; border-left: 4px solid var(--dusty-rose); margin-bottom: 40px; }
+        .form-group { margin-bottom: 30px; }
+        .form-label { display: block; margin-bottom: 10px; font-size: 1.2rem; color: var(--soft-brown); font-weight: 500; }
+        .form-input, .form-select { width: 100%; padding: 15px 20px; border: 1px solid rgba(232, 180, 180, 0.3); border-radius: 12px; font-family: inherit; font-size: 1.2rem; background: var(--light-cream); transition: 0.3s; }
+        .form-input:focus, .form-select:focus { outline: none; border-color: var(--dusty-rose); box-shadow: 0 0 0 3px rgba(232,180,180,0.2); }
+        .radio-group, .checkbox-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 10px; }
+        .radio-label, .checkbox-label { display: flex; align-items: center; padding: 12px 15px; background: var(--light-cream); border-radius: 12px; cursor: pointer; transition: 0.3s; }
+        .radio-label:hover, .checkbox-label:hover { background: rgba(232,180,180,0.15); transform: translateY(-2px); }
+        .radio-input, .checkbox-input { margin-right: 12px; transform: scale(1.2); accent-color: var(--dusty-rose); }
+        .submit-btn {
+            background: linear-gradient(135deg, var(--peach), var(--dusty-rose));
+            color: white; border: none; padding: 18px 45px; border-radius: 50px; font-size: 1.3rem;
+            cursor: pointer; display: block; margin: 40px auto 0; transition: 0.3s; box-shadow: 0 10px 20px rgba(232,180,180,0.3);
+        }
+        .submit-btn:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(232,180,180,0.4); }
+        .submit-btn:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+        .success-message { display: none; background: var(--warm-beige); padding: 40px; border-radius: 20px; text-align: center; margin-top: 30px; animation: fadeInUp 0.5s ease; }
+        .info-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; text-align: center; }
+        .info-item { background: white; padding: 30px; border-radius: 20px; transition: 0.3s; }
+        .info-item:hover { transform: translateY(-10px); border: 1px solid var(--dusty-rose); }
+        .info-icon { font-size: 2.5rem; color: var(--dusty-rose); margin-bottom: 20px; }
+        
+        /* Contacts section - обновленный */
+        .contacts-section {
+            text-align: center;
+            background-color: var(--light-cream);
+            border-radius: 30px;
+            padding: 60px 20px;
+            margin: 60px 0;
+        }
+        .contacts-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--warm-gray);
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+        .contacts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 600px; margin: 0 auto; }
+        .contact-card { background: white; padding: 30px; border-radius: 20px; transition: 0.3s; box-shadow: 0 10px 25px rgba(140,124,109,0.08); }
+        .contact-card:hover { transform: translateY(-10px); border: 1px solid var(--dusty-rose); }
+        .contact-role { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--dusty-rose); margin-bottom: 15px; }
+        .contact-phone { font-size: 1.4rem; color: var(--warm-gray); text-decoration: none; background: var(--light-cream); padding: 8px 20px; border-radius: 30px; display: inline-block; margin-top: 10px; transition: 0.3s; }
+        .contact-phone:hover { background: var(--dusty-rose); color: white; }
+        
+        footer { background: linear-gradient(135deg, var(--peach), var(--soft-apricot)); border-radius: 40px 40px 0 0; padding: 70px 0 40px; text-align: center; margin-top: 80px; }
+        .footer-text { font-size: 1.4rem; max-width: 600px; margin: 0 auto 30px; }
+        .signature { font-size: 1.8rem; margin: 30px 0; color: var(--warm-gray); }
+        .copyright { margin-top: 30px; opacity: 0.8; }
+        @media (max-width: 768px) { .names { font-size: 3rem; } .countdown-item { min-width: 100px; } .form-box { padding: 30px; } }
+        .floating-hearts { position: fixed; bottom: 20px; right: 20px; pointer-events: none; z-index: 100; }
+        .floating-heart-small { position: absolute; color: var(--dusty-rose); animation: floatHeart 3s ease-out forwards; opacity: 0; }
+        @keyframes floatHeart { 0% { transform: translateY(0) scale(1); opacity: 0.8; } 100% { transform: translateY(-100px) translateX(30px) scale(0.5); opacity: 0; } }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="names">Павел <span>и</span> Александра <i class="fas fa-heart heart-icon"></i></h1>
+            <div class="date">22 сентября 2026 года</div>
+            <p class="invitation-text">Этой осенью состоится один из самых важных дней в нашей жизни, в котором мы станем семьей! Мы хотим его провести и разделить в кругу близких людей. С большим удовольствием приглашаем Вас на нашу свадьбу!</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="content-section" id="welcome">
+            <h2 class="section-title">Дорогой гость!</h2>
+            <div style="text-align: center; max-width: 800px; margin: 0 auto 60px;">
+                <p style="font-size: 1.6rem; color: var(--soft-brown);">Мы рады сообщить Вам, что 22.09.2026 состоится самое главное торжество в нашей жизни - день нашей свадьбы! Приглашаем Вас разделить с нами радость этого незабываемого дня.</p>
+            </div>
+            <div class="events-container">
+                <div class="event-card"><div class="event-icon"><i class="fas fa-ring"></i></div><h3 class="event-title">Регистрация брака</h3><div class="event-time">11:30</div><p class="event-location">Екатерининский зал, ул. Офицерская, 47, Краснодар</p></div>
+                <div class="event-card"><div class="event-icon"><i class="fas fa-utensils"></i></div><h3 class="event-title">Ресторан и фотосессия</h3><div class="event-time">17:00</div><p class="event-location">Ресторан "Moments", ул. Красных Партизан 319, Краснодар</p></div>
+            </div>
+        </section>
+
+        <section class="countdown-section" id="countdown">
+            <h2 class="countdown-title" style="text-align:center; font-family:'Playfair Display';">До свадьбы осталось:</h2>
+            <div class="countdown-container">
+                <div class="countdown-item"><div class="countdown-number" id="days">000</div><div class="countdown-label">дней</div></div>
+                <div class="countdown-item"><div class="countdown-number" id="hours">00</div><div class="countdown-label">часов</div></div>
+                <div class="countdown-item"><div class="countdown-number" id="minutes">00</div><div class="countdown-label">минут</div></div>
+                <div class="countdown-item"><div class="countdown-number" id="seconds">00</div><div class="countdown-label">секунд</div></div>
+            </div>
+        </section>
+
+        <!-- МЕСТО ПРОВЕДЕНИЯ С ТОЧНОЙ МЕТКОЙ ПО КООРДИНАТАМ 45.06015, 38.98731 -->
+        <section class="map-section" id="map-section">
+            <h2 class="section-title">Место проведения</h2>
+            <div class="map-container" id="yandexMap" style="height: 500px;"></div>
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="font-size: 1.2rem; color: var(--soft-brown);"><i class="fas fa-map-marker-alt" style="color: var(--dusty-rose); margin-right: 10px;"></i> <strong>Екатерининский зал</strong> — ул. Офицерская, 47, Краснодар</p>
+                <button id="buildRouteBtn" class="route-btn"><i class="fas fa-directions"></i> Построить маршрут</button>
+            </div>
+        </section>
+
+        <section class="info-section" id="info">
+            <div class="info-container">
+                <div class="info-item"><div class="info-icon"><i class="fas fa-vest"></i></div><p class="info-text">Дресс-код: праздничный</p></div>
+                <div class="info-item"><div class="info-icon"><i class="fas fa-car"></i></div><p class="info-text">Парковка для гостей предусмотрена</p></div>
+                <div class="info-item"><div class="info-icon"><i class="fas fa-heart"></i></div><p class="info-text">Будем рады видеть вас на обоих мероприятиях</p></div>
+            </div>
+        </section>
+
+        <section class="form-section" id="form">
+            <div class="form-box">
+                <h3 class="form-title">Подтвердите ваше присутствие</h3>
+                <div class="confirmation-text"><i class="fas fa-calendar-alt"></i> Пожалуйста, подтвердите ваше присутствие до <strong>22 августа 2026 года</strong>!</div>
+                <form id="weddingForm">
+                    <div class="form-group"><label class="form-label">Ваше имя и фамилия</label><input type="text" class="form-input" id="guestName" required></div>
+                    <div class="form-group"><label class="form-label">Ваш телефон</label><input type="tel" class="form-input" id="guestPhone" required></div>
+                    <div class="form-group"><label class="form-label">Вы сможете присутствовать?</label><div class="radio-group"><label class="radio-label"><input type="radio" class="radio-input" name="attendance" value="yes" required> Да, с удовольствием!</label><label class="radio-label"><input type="radio" class="radio-input" name="attendance" value="no"> К сожалению, не смогу</label></div></div>
+                    <div class="form-group"><label class="form-label">Будет ли с вами ребенок?</label><div class="radio-group"><label class="radio-label"><input type="radio" class="radio-input" name="children" value="yes"> Да</label><label class="radio-label"><input type="radio" class="radio-input" name="children" value="no"> Нет</label></div></div>
+                    <div class="form-group"><label class="form-label">Какой алкоголь предпочитаете?</label><div class="checkbox-group"><label class="checkbox-label"><input type="checkbox" class="checkbox-input" name="alcohol" value="red-wine"> Красное вино</label><label class="checkbox-label"><input type="checkbox" class="checkbox-input" name="alcohol" value="white-wine"> Белое вино</label><label class="checkbox-label"><input type="checkbox" class="checkbox-input" name="alcohol" value="champagne"> Шампанское</label><label class="checkbox-label"><input type="checkbox" class="checkbox-input" name="alcohol" value="whiskey"> Виски</label><label class="checkbox-label"><input type="checkbox" class="checkbox-input" name="alcohol" value="vodka"> Водка</label><label class="checkbox-label"><input type="checkbox" class="checkbox-input" name="alcohol" value="no-alcohol"> Не буду пить</label></div></div>
+                    <div class="form-group"><label class="form-label">Пожелания</label><textarea class="form-input" id="guestNotes" rows="3"></textarea></div>
+                    <button type="submit" class="submit-btn" id="submitBtn"><i class="fas fa-paper-plane"></i> Отправить подтверждение</button>
+                </form>
+                <div class="success-message" id="successMessage"><div class="success-icon"><i class="fas fa-check-circle"></i></div><h3>Спасибо за подтверждение!</h3><p>Мы получили вашу информацию и будем рады видеть вас на нашей свадьбе!</p></div>
+            </div>
+        </section>
+
+        <!-- ОБНОВЛЕННЫЙ РАЗДЕЛ КОНТАКТОВ - без лишнего текста, только заголовок по центру -->
+        <section class="contacts-section" id="contacts">
+            <div class="contacts-title">По всем вопросам вы можете обратиться к нам</div>
+            <div class="contacts-grid">
+                <div class="contact-card"><div class="contact-role">Жених</div><a href="tel:+79002584567" class="contact-phone">8 (900) 258-45-67</a></div>
+                <div class="contact-card"><div class="contact-role">Невеста</div><a href="tel:+79002618756" class="contact-phone">8 (900) 261-87-56</a></div>
+            </div>
+        </section>
+    </div>
+
+    <footer id="footer">
+        <div class="container"><p class="footer-text">Мы будем счастливы видеть вас на нашем празднике! Ваше присутствие станет для нас самым дорогим подарком.</p><div class="signature">С любовью, Павел и Александра <span class="heart">❤</span></div><p class="copyright">22 сентября 2026 года</p></div>
+    </footer>
+
+    <script>
+        // ========== ТАЙМЕР ==========
+        function updateCountdown() {
+            const weddingDate = new Date('September 22, 2026 11:30:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = weddingDate - now;
+            if(timeLeft <= 0) { document.querySelector('.countdown-container').innerHTML = '<div style="font-size:2rem;">Свадьба состоялась!</div>'; clearInterval(interval); return; }
+            document.getElementById('days').textContent = Math.floor(timeLeft / (1000*60*60*24)).toString().padStart(3,'0');
+            document.getElementById('hours').textContent = Math.floor((timeLeft % (86400000)) / 3600000).toString().padStart(2,'0');
+            document.getElementById('minutes').textContent = Math.floor((timeLeft % 3600000) / 60000).toString().padStart(2,'0');
+            document.getElementById('seconds').textContent = Math.floor((timeLeft % 60000) / 1000).toString().padStart(2,'0');
+        }
+        const interval = setInterval(updateCountdown, 1000); updateCountdown();
+
+        // ========== КАРТА С МЕТКОЙ ==========
+        let myMap;
+        ymaps.ready(init);
+        function init() {
+            myMap = new ymaps.Map("yandexMap", {
+                center: [45.06015, 38.98731],
+                zoom: 17,
+                controls: ['zoomControl', 'fullscreenControl']
+            });
+            const placemark = new ymaps.Placemark([45.06015, 38.98731], {
+                balloonContentHeader: '<strong>❤️ Екатерининский зал</strong>',
+                balloonContentBody: 'ул. Офицерская, 47, Краснодар<br/>📍 Место регистрации брака',
+                balloonContentFooter: '<i>Ждём вас!</i>',
+                hintContent: 'Екатерининский зал'
+            }, {
+                preset: 'islands#redDotIcon',
+                iconImageHref: 'https://cdn-icons-png.flaticon.com/512/138/138533.png',
+                iconImageSize: [40, 40],
+                iconImageOffset: [-20, -40]
+            });
+            myMap.geoObjects.add(placemark);
+            const circle = new ymaps.Circle([[45.06015, 38.98731], 50], {}, {
+                fillColor: "#e8b4b420", strokeColor: "#e8b4b4", strokeWidth: 2
+            });
+            myMap.geoObjects.add(circle);
+            
+            document.getElementById('buildRouteBtn').addEventListener('click', function() {
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition(function(position) {
+                        const userLat = position.coords.latitude;
+                        const userLon = position.coords.longitude;
+                        window.open(`https://yandex.ru/maps/?rtext=${userLat},${userLon}~45.06015,38.98731&rtt=auto`, '_blank');
+                    }, function() {
+                        window.open(`https://yandex.ru/maps/?pt=38.98731,45.06015&z=17`, '_blank');
+                    });
+                } else {
+                    window.open(`https://yandex.ru/maps/?pt=38.98731,45.06015&z=17`, '_blank');
+                }
+            });
+        }
+
+        // ========== ПЛАВАЮЩИЕ СЕРДЕЧКИ ==========
+        function createFloatingHeart() {
+            const container = document.getElementById('floatingHearts');
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart-small';
+            heart.innerHTML = '❤';
+            heart.style.bottom = '0px';
+            heart.style.right = Math.random() * 100 + 'px';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+        setInterval(createFloatingHeart, 1800);
+        
+        // ========== АНИМАЦИЯ ПРИ СКРОЛЛЕ ==========
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.content-section, .countdown-section, .info-section, .form-section, .map-section, .contacts-section, footer').forEach(el => observer.observe(el));
+        const formBoxElem = document.querySelector('.form-box');
+        if(formBoxElem) new IntersectionObserver((e) => { if(e[0].isIntersecting) e[0].target.classList.add('visible'); }, {threshold:0.2}).observe(formBoxElem);
+        
+        // ========== ОТПРАВКА В TELEGRAM (РАБОТАЕТ!) ==========
+        const BOT_TOKEN = '8003220483:AAHqoaWl1yeUjCKzPQmgHMZ_N2LFBS882wg';
+        const CHAT_ID = '533217014';
+        
+        document.getElementById('weddingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('guestName').value.trim();
+            const phone = document.getElementById('guestPhone').value.trim();
+            const attendanceRadio = document.querySelector('input[name="attendance"]:checked');
+            const childrenRadio = document.querySelector('input[name="children"]:checked');
+            const alcoholChecks = document.querySelectorAll('input[name="alcohol"]:checked');
+            const notes = document.getElementById('guestNotes').value.trim();
+            
+            if (!name || !phone || !attendanceRadio) {
+                alert('❌ Пожалуйста, заполните имя, телефон и подтвердите присутствие');
+                return;
+            }
+            
+            const alcoholLabels = {
+                'red-wine': '🍷 Красное вино', 'white-wine': '🥂 Белое вино', 'champagne': '🍾 Шампанское',
+                'whiskey': '🥃 Виски', 'vodka': '🍸 Водка', 'no-alcohol': '🚫 Не буду пить алкоголь'
+            };
+            const alcoholList = Array.from(alcoholChecks).map(cb => alcoholLabels[cb.value] || cb.value);
+            const alcoholText = alcoholList.length ? alcoholList.join(', ') : 'Не выбрано';
+            
+            const attendanceText = attendanceRadio.value === 'yes' ? '✅ ДА, буду!' : '❌ НЕТ, не смогу';
+            const childrenText = childrenRadio ? (childrenRadio.value === 'yes' ? '👶 Да, с ребенком' : '👤 Без детей') : 'Не указано';
+            
+            // Формируем красивое сообщение для Telegram
+            const message = `🎊 *НОВОЕ ПОДТВЕРЖДЕНИЕ НА СВАДЬБУ* 🎊\n\n` +
+                `👤 *Имя:* ${name}\n` +
+                `📞 *Телефон:* ${phone}\n` +
+                `🎯 *Присутствие:* ${attendanceText}\n` +
+                `👨‍👩‍👧 *Ребенок:* ${childrenText}\n` +
+                `🍷 *Предпочтения:* ${alcoholText}\n` +
+                `💬 *Пожелания:* ${notes || '—'}\n\n` +
+                `⏰ *Отправлено:* ${new Date().toLocaleString('ru-RU')}`;
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
+            submitBtn.disabled = true;
+            
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: message,
+                        parse_mode: 'Markdown'
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.ok) {
+                    // Скрываем форму, показываем успех
+                    document.getElementById('weddingForm').style.display = 'none';
+                    const successDiv = document.getElementById('successMessage');
+                    successDiv.style.display = 'block';
+                    successDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Через 4 секунды возвращаем форму для следующего гостя
+                    setTimeout(() => {
+                        document.getElementById('weddingForm').style.display = 'block';
+                        successDiv.style.display = 'none';
+                        document.getElementById('weddingForm').reset();
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }, 4000);
+                } else {
+                    throw new Error(result.description || 'Ошибка отправки');
+                }
+            } catch (error) {
+                console.error('Telegram error:', error);
+                alert('⚠️ Произошла ошибка при отправке. Пожалуйста, позвоните нам или попробуйте позже.');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // предзагрузка анимаций
+        setTimeout(() => {
+            document.querySelector('#welcome')?.classList.add('visible');
+            document.querySelector('.countdown-section')?.classList.add('visible');
+        }, 100);
+    </script>
+</body>
+</html>
